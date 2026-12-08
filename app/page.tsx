@@ -9,32 +9,37 @@ type System = { name: string; english?: string; note: string; games: string[]; c
 type ScenarioDetail = { summary: string; time: string; players: string; condition?: string; coverImage?: string; externalLabel?: string; externalUrl?: string };
 
 const scenarioDetails: Record<string, ScenarioDetail> = {
-  "無光燈塔": { summary: "馬薩諸塞州愚人角外，燈塔島上的燈塔不再照亮附近危險的岩礁水域。\n\n風雨中，你們所搭乘的船觸礁即將沉沒。你們被船員送上逃生船，在風暴擴大前最好趕緊前往燈塔島。\n\n船推入黑暗翻騰的水中。能指引你們的，只有燈塔高聳輪廓下，微弱的小屋燈光。", time: "2～3 小時", players: "2～4 人", condition: "預設角卡", coverImage: "lightless-beacon-cover.webp" },
-  "魔女的詛咒": { summary: "小村莊詛咒肆虐，冒險者被請求前往高塔討伐魔女。", time: "約 5 小時", players: "3～4 人", condition: "1 等冒險", coverImage: "witch-curse-cover.png", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/mjcyrd" },
-  "聖樹夢境": { summary: "聖誕節時冒險者們作了一場受祝福的夢。\n\n為了慶祝聖誕節，寫給我第一次結團的冒險者們。", time: "約 2 小時", players: "2～4 人" },
-  "斯特拉德的詛咒": { summary: "迷霧壟罩，終年不見天日的巴洛維亞。\n邪惡的吸血鬼領主為追尋他命中不可得的愛慕之人，為這片土地帶來無盡的絕望。\n然而預言揭露了終將驅散迷霧的天選之人……", time: "長期戰役", players: "3～6 人", condition: "1 等開始，預計成長到 10 等", coverImage: "strahd-scenario-cover.webp" },
-  "死亡小屋": { summary: "誤入迷霧的冒險者們，面臨死亡的威脅，躲進了荒野中遭棄置的宅邸。", time: "約 6 小時", players: "3～6 人", condition: "2 等冒險" },
-  "德魯伊的試煉：大地": { summary: "小小德魯伊踏上試煉，要證明自己能獨當一面。\n\n為玩家設計的角色前傳。", time: "2～3 小時", players: "2 人", condition: "1 等冒險" },
-  "德魯伊的試煉：牧人": { summary: "小小德魯伊踏上試煉，要證明自己能獨當一面。\n\n為玩家設計的角色前傳。", time: "2～3 小時", players: "1 人", condition: "1 等冒險" },
-  "逐龍的龍裔們": { summary: "追尋龍的線索來到山城的龍裔們，遇上了危機。\n\n為玩家設計的角色前傳。", time: "2～3 小時", players: "3 人", condition: "1 等冒險" },
-  "羊羊快跑": { summary: "有隻羊咩咩叼著卷軸找上你們！", time: "約 4 小時", players: "2～4 人", condition: "5 等冒險", coverImage: "wild-sheep-chase-cover.webp" },
-  "邱比特的麻雀": { summary: "情人節特別篇。\n你們來到正為愛與美的女神淑妮舉辦慶典的小鎮。", time: "約 4 小時", players: "2 人", condition: "等級不拘", coverImage: "cupid-sparrow-cover.webp" },
-  "勇敢的色彩": { summary: "收錄於《公主計畫》的小短篇。\n\n當奪心魔的入侵威脅到幽暗地域中的呋嚕王國時，呋嚕公主呼嚕花拉嚕違背父親的期待，前往地面世界尋求幫助。冒險者們能穿越幽暗地域的危險，避開奪心魔的突襲，拯救呋嚕王國嗎？", time: "4～5 小時", players: "3～4 人", condition: "5 等冒險" },
-  "追鵝人": { summary: "收錄於《公主計畫》的小短篇。\n\n瓦基歐公爵很煩惱。他很快就要退休了，但他的女兒克勞迪特一直在逃避責任；宮廷法師未經通知就離開了，新的朝臣不斷來訪，以獲得青睞和權力。\n\n近期有一場盛宴要準備，而且，彷彿一切還不夠似的，有隻天鵝一直在威脅著這座豪宅。", time: "約 6 小時", players: "2～4 人", condition: "3 等冒險" },
-  "碎鏡之森": { summary: "神秘的委託人請求冒險者將聖物送進碎鏡之森的遺跡裡。", time: "4～5 小時", players: "2～4 人", condition: "3 等冒險" },
+  "無光燈塔": { summary: "馬薩諸塞州愚人角外，燈塔島上的燈塔不再照亮附近危險的岩礁水域。\n\n風雨中，你們所搭乘的船觸礁即將沉沒。\n\n你們被船員送上逃生船，在風暴擴大前最好趕緊前往燈塔島。\n\n船推入黑暗翻騰的水中。\n\n能指引你們的，只有燈塔高聳輪廓下，微弱的小屋燈光。\n", time: "2～3小時", players: "2～4人", condition: "預設角卡", coverImage: "lightless-beacon-cover.webp" },
+  "魔女的詛咒": { summary: "小村莊詛咒肆虐，冒險者被請求前往高塔討伐魔女——", time: "約 5 小時", players: "3～4 人", condition: "1 等冒險", coverImage: "witch-curse-cover.png", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/mjcyrd" },
+  "聖樹夢境": { summary: "聖誕節時冒險者們作了一場受祝福的夢。\n——為了慶祝聖誕節，寫給我第一次結團的冒險者們。", time: "約 2 小時", players: "2～4人" },
+  "斯特拉德的詛咒": { summary: "迷霧壟罩，終年不見天日的巴洛維亞。\n邪惡的吸血鬼領主為追尋他命中不可得的愛慕之人，為這片土地帶來無盡的絕望。\n然而預言揭露了終將驅散迷霧的天選之人……", time: "長戰役", players: "3～6人", condition: "1 等開始，預計成長到 10 等", coverImage: "strahd-scenario-cover.webp" },
+  "死亡小屋": { summary: "誤入迷霧的冒險者們，面臨死亡的威脅，躲進了荒野中遭棄置的宅邸。", time: "約 6 小時", players: "3～6人", condition: "2 等冒險" },
+  "德魯伊的試煉：大地": { summary: "小小德魯伊踏上試煉，要證明自己能獨當一面。\n——為玩家設計的角色前傳。", time: "2～3小時", players: "2 人", condition: "1 等冒險" },
+  "德魯伊的試煉：牧人": { summary: "小小德魯伊踏上試煉，要證明自己能獨當一面。\n——為玩家設計的角色前傳。", time: "2～3小時", players: "1 人", condition: "1 等冒險" },
+  "逐龍的龍裔們": { summary: "追尋龍的線索來到山城的龍裔們，遇上了危機。\n——為玩家設計的角色前傳。", time: "2～3小時", players: "3 人", condition: "1 等冒險" },
+  "羊羊快跑": { summary: "有隻羊咩咩叼著卷軸找上你們！", time: "約 4 小時", players: "2～4人", condition: "5 等冒險", coverImage: "wild-sheep-chase-cover.webp" },
+  "邱比特的麻雀": { summary: "情人節特別篇。\n你們來到正為愛與美的女神，淑妮舉辦慶典的小鎮。", time: "約 4 小時", players: "2 人", condition: "不拘", coverImage: "cupid-sparrow-cover.webp" },
+  "勇敢的色彩": { summary: "收錄於《公主計畫》的小短篇。\n\n當奪心魔的入侵威脅到幽暗地域中的呋嚕王國時，呋嚕公主的呼嚕花拉嚕違背父親的期待，前往地面世界尋求幫助。\n冒險者們能穿越幽暗地域的危險，避開奪心魔的突襲，拯救呋嚕王國嗎?", time: "4～5小時", players: "3～4人", condition: "5 等冒險" },
+  "追鵝人": { summary: "收錄於《公主計畫》的小短篇。\n\n瓦基歐公爵很煩惱。\n\n他很快就要退休了；但他的女兒克勞迪特一直在逃避責任。\n而他的宮廷法師未經通知就離開了；新的朝臣不斷來訪，以獲得青睞和權力。\n\n近期有一場盛宴要准備；而且，彷彿一切還不夠似的，有隻天鵝一直在威脅著這座豪宅。", time: "約６小時", players: "2～4人", condition: "3 等冒險" },
+  "碎鏡之森": { summary: "神秘的委託人請求冒險者將聖物送進碎鏡之森的遺跡裡。", time: "4～5小時", players: "2～4人", condition: "3 等冒險" },
   "初來乍到": { summary: "鄰國的冬至慶典將臨，你的家人已經先一步前往，而你作為年輕的貴族，在完成你的日常修業後，也要踏上傳送陣前往參加。\n\n適合第一次接觸 TRPG 的玩家。", time: "3 小時", players: "1 人", condition: "1 等冒險", coverImage: "first-arrival-cover.jpg" },
   "失落的凡戴爾礦坑": { summary: "五百年前，侏儒與矮人氏族簽訂了「凡達林協定」，共同開發富含強大魔法力量的「潮音洞穴」。\n\n後來因獸人侵襲，這座神奇的礦坑連同裡面的財寶神祕失落。\n\n如今，英雄們受託護送貨物前往邊境小鎮「凡達林」，卻意外捲入尋找失落礦坑的陰謀與地方惡霸的威脅之中。", time: "短戰役", players: "4～5 人", condition: "1 等冒險", coverImage: "lost-mine-cover.jpg" },
   "獸人與餅：慶生版": { summary: "獸人與餅，但有人生日。\n\n為朋友慶生寫的小劇本。", time: "2 小時", players: "2～4 人", condition: "1 等冒險" },
   "命運之輪的轉動": { summary: "冒險者們在萬門之城——法印城的停屍間中醒來。\n\n糟糕的是，你們失去了所有的記憶，甚至發現自己的靈魂與身體出了一些「差錯」。\n\n多重宇宙出現了錯誤，這次的敵人是存在危機！", time: "長戰役", players: "2～4 人", condition: "1 等開始，預計成長到 18 等", coverImage: "turn-of-fortunes-wheel-cover.jpg" },
   "冬日焰火": { summary: "楚爾特仲冬節將至，重要物資與彭貝隆果實離奇失蹤，慶典陷入災難危機，冒險者需趕在混亂擴大前找出真相。", time: "2～3 小時", players: "2～4 人", condition: "3 等冒險" },
+  "颶光典籍-《橋九隊》": { summary: "破碎平原是一片由無數裂谷與高原構成的廣袤荒地。\n雅烈席人與帕山迪人在此處交戰多年，而你們就生活在邊陲處，在廣闊戰營中，飛舞綠色旗幟的區域，你們都隸屬雅烈席藩王：薩迪雅司。\n幾天前，一場颶風揭露了一處遺跡，那處遺跡據說可追溯至銀色帝國時代。\n你們加入一支遠征隊，與一群同軍營的士兵和學者同行，將穿越荒蕪的岩地，前去調查遺跡。 \n這就是我們故事開始的地方。", time: "4～5小時", players: "3~6人", condition: "1 等冒險", coverImage: "bridge-nine-cover.webp" },
+  "迷霧之子-《修補裂口》": { summary: "裂口區最近成為反抗軍的據點，讓陸沙德的司卡燃起起義的希望。隨著搜捕行動加劇，PC 必須潛入鋼鐵教廷的一處設施，與聖務官對抗，救出遭俘的反抗軍成員拉梅德（Ramed）。", time: "2~3小時", players: "3~6人", condition: "1 等冒險", coverImage: "mending-a-tear-cover.webp" },
+  "颶光典籍-《颶風迫近-裂口》": { summary: "寫給繁中寰宇轉運站十周年組聚用的冒險。\n\n橋兵們受困於裂谷底部，面臨颶風的威脅，以及戰爭的抉擇。", time: "1.5小時", players: "2~4人", condition: "1 等冒險" },
+  "迷霧之子-《灰燼中的希望》": { summary: "為了打入反抗軍的核心，你們準備劫掠陸沙德十大貴族之一：浩特。\n\n然而在這場劫掠的背後，有更大的危機在等著你們。", time: "5~6小時", players: "4~6人", condition: "1等冒險", coverImage: "hope-in-ashes-cover.webp" },
 };
 
 function GameRecord({ game, index }: { game: string; index: number }) {
   const detail = scenarioDetails[game];
-  const heading = <div className="game-row"><span>{String(index + 1).padStart(2, "0")}</span><h3>《{game}》</h3>{detail && <span className="game-expand-label">展開介紹 ＋</span>}</div>;
+  const title = game.includes("《") ? game : `《${game}》`;
+  const heading = <div className="game-row"><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3>{detail && <span className="game-expand-label">展開介紹 ＋</span>}</div>;
   if (!detail) return <article className="game-record-static">{heading}</article>;
   return <details className="game-record"><summary>{heading}</summary><div className="game-detail-card">
-    {detail.coverImage ? <img className="game-cover-image" src={detail.coverImage} alt={`《${game}》劇本封面`} /> : <div className="game-cover-placeholder" role="img" aria-label={`《${game}》劇本封面預留位置`}><span>SCENARIO COVER</span><strong>{game}</strong><small>封面待補</small></div>}
+    {detail.coverImage ? <img className="game-cover-image" src={detail.coverImage} alt={`${title}劇本封面`} /> : <div className="game-cover-placeholder" role="img" aria-label={`${title}文字封面`}><span>SCENARIO COVER</span><strong>{title}</strong></div>}
     <div className="game-detail-copy"><p className="game-detail-label">劇本簡介</p><p>{detail.summary}</p><div className="game-meta"><span>{detail.time}</span><span>{detail.players}</span>{detail.condition && <span>{detail.condition}</span>}</div>{detail.externalUrl ? <a className="game-blog-link" href={detail.externalUrl} target="_blank" rel="noreferrer"><span>閱讀相關貼文</span><small>{detail.externalLabel ?? "LINK"} ↗</small></a> : <div className="game-blog-placeholder"><span>BLOG 團錄／心得</span><small>連結待補</small></div>}</div>
   </div></details>;
 }
@@ -48,7 +53,7 @@ const categories: Record<string, { intro: string; systems: System[] }> = {
     { name: "QUEST", note: "輕量奇幻冒險", games: ["寶藏山", "原初之火", "濡沫淚礁", "前瞻的先知女王", "安眠遊樂場", "蔽日巨獸在呼嚕", "金鉤幫與聖誕老人", "台北大縱走", "跨年的煙火"], coverImage: "quest-rpg-cover.jpg" },
     { name: "FATE Core／快速版", note: "自由、角色導向的冒險", games: ["H×H：友客鑫拍賣會後", "獻祭吧！間諜家庭", "貓的秘密：年獸", "貓的秘密：清明", "Uder Spy"], coverImage: "fate-core-cover.png" },
     { name: "超載霓虹城", english: "Neon City Overdrive", note: "賽博龐克的任務", games: ["Cybereat之佛跳牆"], coverImage: "neon-city-overdrive-cover.webp" },
-    { name: "寰宇RPG", english: "Cosmere RPG", note: "寰宇世界的英雄冒險", games: ["橋九隊"], coverImage: "cosmere-rpg-cover.webp" },
+    { name: "寰宇RPG", english: "Cosmere RPG", note: "寰宇世界的英雄冒險", games: ["颶光典籍-《橋九隊》", "迷霧之子-《修補裂口》", "颶光典籍-《颶風迫近-裂口》", "迷霧之子-《灰燼中的希望》"], coverImage: "cosmere-rpg-cover.webp" },
   ]},
   horror: { intro: "追查異常、走進黑暗，看看角色如何面對未知與恐懼。", systems: [
     { name: "克蘇魯的呼喚 7e", english: "Call of Cthulhu 7e", note: "調查、未知與宇宙恐怖", games: ["無光燈塔", "群星燃焰", "寂靜之音", "泥偶", "普洛威頓斯的陰霾", "美麗", "瑪莉", "魔鬼之子"], coverImage: "coc-7e-cover.webp" },
