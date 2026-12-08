@@ -78,10 +78,10 @@ const categories: Record<string, { intro: string; systems: System[] }> = {
   ]},
   party: { intro: "快速上手、歡樂即興，適合初次接觸、聚會或活動體驗。", systems: [
     { name: "女巫已死", note: "動物使魔的復仇小品", games: ["無題團"] },
-    { name: "磁鐵手博士", english: "Doctor Magnethands", note: "荒謬即興冒險", games: ["無題團"] },
-    { name: "人人都是約翰", english: "Everyone Is John", note: "混亂多人喜劇", games: ["無題團"] },
+    { name: "磁鐵手博士", english: "Doctor Magnethands", note: "荒謬即興冒險", games: ["無題團"], coverImage: "doctor-magnethands-cover.webp" },
+    { name: "人人都是約翰", english: "Everyone Is John", note: "混亂多人喜劇", games: ["無題團"], coverImage: "everyone-is-john-cover.webp" },
     { name: "觀葉植物TRPG", note: "成為一盆觀葉植物", games: ["無題團"] },
-    { name: "哥布林跑跑腿", english: "Goblin Errands", note: "哥布林的麻煩差事", games: ["聖誕烤雞HOHOHO"] },
+    { name: "哥布林跑跑腿", english: "Goblin Errands", note: "哥布林的麻煩差事", games: ["聖誕烤雞HOHOHO"], coverImage: "goblin-errands-cover.webp" },
     { name: "我們的多重宇宙", english: "Our Multiverse v1.43", note: "2–4人自創迷你TRPG", games: ["美食生死鬥", "異世界穿越到現實", "怪盜任務", "霍格華茲入學考", "我們的水母宇宙", "魔法市集"] },
   ]},
 };
