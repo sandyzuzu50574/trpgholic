@@ -4,6 +4,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { playerCategories } from "./player-data";
 
+declare const __SITE_UPDATE_DATE__: string;
+
 type System = { name: string; english?: string; note: string; games: string[]; coverImage?: string };
 
 type ScenarioDetail = { summary: string; time: string; players: string; condition?: string; coverImage?: string; externalLabel?: string; externalUrl?: string };
@@ -150,6 +152,6 @@ export default function Home() {
     </div></details>
     <section className="section systems-section" id="systems"><p className="section-index">03</p><h2>帶過的團</h2><Collection source={categories} /></section>
     <section className="section systems-section" id="played"><p className="section-index">04</p><h2>跑過的團</h2><Collection source={playerCategories} player /></section>
-    <footer><span>ZUZU｜TRPG-holic</span><span>Play, talk, create.</span></footer>
+    <footer><span>ZUZU｜TRPG-holic</span><span>最後更新 <time dateTime={__SITE_UPDATE_DATE__}>{__SITE_UPDATE_DATE__.replaceAll("-", "/")}</time></span></footer>
   </main>;
 }

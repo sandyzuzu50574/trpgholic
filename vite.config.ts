@@ -43,7 +43,15 @@ export default defineConfig(async () => {
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
+  const updateDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
   return {
+    define: { __SITE_UPDATE_DATE__: JSON.stringify(updateDate) },
     server: {
       host: "0.0.0.0",
       allowedHosts: ["terminal.local"],
