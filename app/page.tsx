@@ -33,6 +33,8 @@ const scenarioDetails: Record<string, ScenarioDetail> = {
   "迷霧之子-《修補裂口》": { summary: "裂口區最近成為反抗軍的據點，讓陸沙德的司卡燃起起義的希望。隨著搜捕行動加劇，PC 必須潛入鋼鐵教廷的一處設施，與聖務官對抗，救出遭俘的反抗軍成員拉梅德（Ramed）。", time: "2~3小時", players: "3~6人", condition: "1 等冒險", coverImage: "mending-a-tear-cover.webp" },
   "颶光典籍-《颶風迫近-裂口》": { summary: "寫給繁中寰宇轉運站十周年組聚用的冒險。\n\n橋兵們受困於裂谷底部，面臨颶風的威脅，以及戰爭的抉擇。", time: "1.5小時", players: "2~4人", condition: "1 等冒險" },
   "迷霧之子-《灰燼中的希望》": { summary: "為了打入反抗軍的核心，你們準備劫掠陸沙德十大貴族之一：浩特。\n\n然而在這場劫掠的背後，有更大的危機在等著你們。", time: "5~6小時", players: "4~6人", condition: "1等冒險", coverImage: "hope-in-ashes-cover.webp" },
+  "聖誕烤雞HOHOHO": { summary: "寄居在聖誕村玩具工廠倉庫的哥布林部落，要在高個們忙到飛天的這個時節，為部落獻上ㄎㄠˇㄐㄧ！\n\n（與玩家們一起共創的內容）", time: "3~4小時", players: "4人", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/3i20sjj7sr" },
+  "綠洲下的大水港口": { summary: "初入幽冥的亡魂們，穿越多變的沙漠找尋安全的棲身之地。\n\n（系統無劇本，與成員共創）", time: "4~5小時", players: "4人", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/3izmzypcz2" },
 };
 
 function GameRecord({ game, index }: { game: string; index: number }) {
