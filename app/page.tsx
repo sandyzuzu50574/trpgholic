@@ -36,10 +36,15 @@ const scenarioDetails: Record<string, ScenarioDetail> = {
   "迷霧之子-《灰燼中的希望》": { summary: "為了打入反抗軍的核心，你們準備劫掠陸沙德十大貴族之一：浩特。\n\n然而在這場劫掠的背後，有更大的危機在等著你們。", time: "5~6小時", players: "4~6人", condition: "1等冒險", coverImage: "hope-in-ashes-cover.webp" },
   "聖誕烤雞HOHOHO": { summary: "寄居在聖誕村玩具工廠倉庫的哥布林部落，要在高個們忙到飛天的這個時節，為部落獻上ㄎㄠˇㄐㄧ！\n\n（與玩家們一起共創的內容）", time: "3~4小時", players: "4人", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/3i20sjj7sr" },
   "綠洲下的大水港口": { summary: "初入幽冥的亡魂們，穿越多變的沙漠找尋安全的棲身之地。\n\n（系統無劇本，與成員共創）", time: "4~5小時", players: "4人", externalLabel: "PLURK", externalUrl: "https://www.plurk.com/p/3izmzypcz2" },
+  "群星燃焰": { summary: "傑克·斯特林在海地失蹤，他的父親詹姆斯·斯特林委託偵探前往調查。", time: "8~10小時", players: "5~6人", condition: "預設角卡", coverImage: "stars-are-fire-cover.webp" },
+  "德古拉的新娘/無劇本": { summary: "你是新娘，被德古拉選中，成為不朽之身，踏上黑夜之路。\n你被迫以鮮血為食，與饑渴的惡魔共生。\n是他造就了你，如今你卻成了他的囚徒，被血之詛咒束縛。\n他相信你屬於他，認定你將永遠是他的僕人……\n而你的任務，就是證明他錯了。\n\n（預設角卡，與玩家共創背景）", time: "3~4小時", players: "4人", condition: "預設角卡" },
+  "支配病毒擴散": { summary: "台北街頭出現了怪異的殭屍。", time: "3~4小時", players: "3~4人" },
+  "黑水溝哥吉拉": { summary: "黑水溝深處的怪物要甦醒了。", time: "3~4小時", players: "3~4人" },
+  "大稻埕迎接末日": { summary: "保護傘製造出來的怪物，順著地下水道逃進淡水河越長越大。", time: "3~4小時", players: "3~4人" },
 };
 
-function GameRecord({ game, index }: { game: string; index: number }) {
-  const detail = scenarioDetails[game];
+function GameRecord({ game, index, systemName }: { game: string; index: number; systemName: string }) {
+  const detail = scenarioDetails[`${systemName}/${game}`] ?? scenarioDetails[game];
   const title = game.includes("《") ? game : `《${game}》`;
   const heading = <div className="game-row"><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3>{detail && <span className="game-expand-label">展開介紹 ＋</span>}</div>;
   if (!detail) return <article className="game-record-static">{heading}</article>;
@@ -52,7 +57,7 @@ function GameRecord({ game, index }: { game: string; index: number }) {
 const categories: Record<string, { intro: string; systems: System[] }> = {
   adventure: { intro: "組成隊伍、踏上旅程，在任務、選擇與挑戰裡創造故事。", systems: [
     { name: "龍與地下城 3r", english: "Dungeons & Dragons 3r", note: "經典奇幻冒險", games: ["魔女的詛咒", "聖樹夢境"], coverImage: "dnd-35-players-handbook.png" },
-    { name: "龍與地下城 5e", english: "Dungeons & Dragons 5e", note: "長期戰役與單次冒險", games: ["斯特拉德的詛咒", "死亡小屋", "德魯伊的試煉：大地", "德魯伊的試煉：牧人", "逐龍的龍裔們", "羊羊快跑", "邱比特的麻雀", "魔女的詛咒", "勇敢的色彩", "追鵝人", "碎鏡之森", "初來乍到", "失落的凡戴爾礦坑", "獸人與餅：慶生版", "命運之輪的轉動", "冬日焰火"], coverImage: "dnd-5e-cover.webp" },
+    { name: "龍與地下城 5e", english: "Dungeons & Dragons 5e", note: "經典奇幻冒險", games: ["斯特拉德的詛咒", "死亡小屋", "德魯伊的試煉：大地", "德魯伊的試煉：牧人", "逐龍的龍裔們", "羊羊快跑", "邱比特的麻雀", "魔女的詛咒", "勇敢的色彩", "追鵝人", "碎鏡之森", "初來乍到", "失落的凡戴爾礦坑", "獸人與餅：慶生版", "命運之輪的轉動", "冬日焰火"], coverImage: "dnd-5e-cover.webp" },
     { name: "蒼穹的紀錄", english: "Archives of the Sky", note: "史詩科幻敘事", games: ["黑鳥小姐（Lady Blackbird）"], coverImage: "lady-blackbird-cover.webp" },
     { name: "龍蛋物語", note: "溫柔的旅行奇幻", games: ["下雨的草原", "傳火之旅"], coverImage: "ryuutama-rulebook.jpg" },
     { name: "QUEST", note: "輕量奇幻冒險", games: ["寶藏山", "原初之火", "濡沫淚礁", "前瞻的先知女王", "安眠遊樂場", "蔽日巨獸在呼嚕", "金鉤幫與聖誕老人", "台北大縱走", "跨年的煙火"], coverImage: "quest-rpg-cover.jpg" },
@@ -64,7 +69,7 @@ const categories: Record<string, { intro: string; systems: System[] }> = {
     { name: "克蘇魯的呼喚 7e", english: "Call of Cthulhu 7e", note: "調查、未知與宇宙恐怖", games: ["無光燈塔", "群星燃焰", "寂靜之音", "泥偶", "普洛威頓斯的陰霾", "美麗", "瑪莉", "魔鬼之子"], coverImage: "coc-7e-cover.webp" },
     { name: "藍鬍子的新娘", english: "Bluebeard’s Bride", note: "女性哥德恐怖", games: ["潮濕的惡意", "大紅燈籠", "愛、尊敬、服從", "死胎", "精神病院"], coverImage: "bluebeards-bride-cover.png" },
     { name: "十燭", english: "Ten Candles", note: "終將熄滅的末日恐怖", games: ["黑暗島國", "末日台北"], coverImage: "ten-candles-cover.webp" },
-    { name: "德古拉的新娘", english: "Brides of Dracula", note: "哥德恐怖與親密關係", games: ["無題團一", "無題團二"], coverImage: "brides-of-dracula-cover.webp" },
+    { name: "德古拉的新娘", english: "Brides of Dracula", note: "哥德恐怖與親密關係", games: ["無劇本"], coverImage: "brides-of-dracula-cover.webp" },
     { name: "本週主打怪", english: "Monster of the Week", note: "怪物獵殺單元劇", games: ["支配病毒擴散", "黑水溝哥吉拉", "大稻埕迎接末日"], coverImage: "monster-of-the-week-cover.webp" },
   ]},
   emotion: { intro: "把人物與關係放在故事中心，一起留下只屬於這桌的經歷。", systems: [
@@ -102,7 +107,7 @@ function SystemCard({ system, player = false }: { system: System; player?: boole
     <SheetContent className="w-full overflow-y-auto border-l border-slate-200 bg-white p-0 sm:max-w-xl">
       <SheetHeader className="border-b border-slate-200 px-7 py-8 pr-14 text-left"><SheetTitle className="text-2xl font-semibold tracking-tight text-slate-950">{system.name}</SheetTitle>{!player && <SheetDescription className="text-base leading-7 text-slate-600">{system.note}</SheetDescription>}</SheetHeader>
       <div className="px-7 py-7"><p className="mb-4 text-xs font-semibold tracking-[.16em] text-slate-500">劇本紀錄</p><div className="game-records">
-        {system.games.map((game, index) => <GameRecord game={game} index={index} key={game} />)}
+        {system.games.map((game, index) => <GameRecord game={game} systemName={system.name} index={index} key={game} />)}
       </div></div>
     </SheetContent>
   </Sheet>;
