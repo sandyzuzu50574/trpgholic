@@ -65,6 +65,12 @@ await copyFile(
   path.join(outputDir, "index.html"),
   path.join(outputDir, "404.html"),
 );
+// Export the standalone TRPG workbench alongside the main portfolio.
+const workbenchSource = path.join(projectRoot, "trpg-workbench", "index.html");
+const workbenchOutput = path.join(outputDir, "trpg-workbench");
+await mkdir(workbenchOutput, { recursive: true });
+await copyFile(workbenchSource, path.join(workbenchOutput, "index.html"));
+
 await writeFile(path.join(outputDir, ".nojekyll"), "", "utf8");
 
 console.log(`GitHub Pages output created at ${outputDir}`);
