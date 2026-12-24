@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>劇本工房｜TRPG 創作工作台</title>
 <style>
 :root{--bg:#f6f4ef;--paper:#fffefa;--ink:#282e2b;--muted:#66736d;--line:#dedfd7;--accent:#38695b;--soft:#e5eee8;--gold:#966b36;--red:#a24539}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:8px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.danger{color:var(--red)}header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header strong{font-size:19px;letter-spacing:1px}header .actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}#save{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:246px minmax(0,1fr);max-width:1350px;margin:auto;min-height:90vh}aside{border-right:1px solid var(--line);padding:23px 16px;position:sticky;top:75px;align-self:start;max-height:calc(100vh - 75px);overflow:auto}aside button{display:block;text-align:left;width:100%;margin:5px 0;border-color:transparent;background:transparent}aside button.active{background:var(--soft);color:var(--accent);font-weight:bold}aside small{display:block;color:var(--muted);padding:0 10px}main{padding:30px 38px 80px;min-width:0;max-width:1040px;width:100%;margin:auto}h1{font-size:30px;margin:0 0 4px;line-height:1.3}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700}.muted,.hint{color:var(--muted);font-size:13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.between{justify-content:space-between}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}.field{display:block;margin:8px 0 12px}.field>span{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:#fff;outline-color:var(--accent)}textarea{min-height:75px;resize:vertical;display:block}.endPreview{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px;overflow-wrap:anywhere}.endPreview span{padding:5px 10px;border-radius:7px;background:#e5eee8;color:#31594e;font-size:13px}.endPreview small{flex-basis:100%;color:#805b28}.refPicker{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:#f6f9f6;overflow-wrap:anywhere}.refPicker summary{cursor:pointer;color:var(--accent);font-weight:650}.refPicker summary span{font-weight:400;font-size:13px;margin-left:6px}.refPicker b{display:block;margin-top:10px;font-size:13px}.refPicker .check{cursor:pointer;max-width:100%}.refPicker .check:has(:checked){color:var(--accent);font-weight:650}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;flex:none}.check{display:flex;gap:7px;align-items:flex-start;font-size:14px;margin:6px 0}.checks{display:flex;flex-wrap:wrap;column-gap:16px}.item{border:1px solid var(--line);border-radius:9px;padding:14px;margin:10px 0;background:#fff}.item .field{margin:4px 0 8px}.item textarea{min-height:60px}.num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.bar{height:10px;border-radius:10px;background:#e8e8e1;overflow:hidden;display:flex;margin:10px 0}.bar span{height:100%;display:block}.chip{display:inline-block;background:var(--soft);border-radius:5px;padding:1px 7px;font-size:12px;color:var(--accent)}.notice{border-left:3px solid var(--gold);padding:8px 12px;color:#76552e;background:#fcf8ee;margin:8px 0;font-size:13px}.mini{font-size:12px;padding:4px 8px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--soft);border-color:var(--accent)}.flow{display:grid;grid-template-columns:1fr auto 2fr auto 1fr;gap:10px;align-items:center;text-align:center}.flow div{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.flow div:nth-of-type(2){background:#f5f4ef}pre{white-space:pre-wrap;word-break:break-word;font:inherit}.guide h3{margin-top:22px}.status{max-width:180px}.smallnote{font-size:12px;color:var(--muted);margin:12px 0}details>summary{cursor:pointer;font-weight:bold}footer{display:flex;justify-content:space-between;margin-top:20px} @media(max-width:740px){header{position:static;padding:10px 12px}header .actions{margin:0} .layout{display:block}aside{position:static;max-height:none;border:0;padding:8px 10px;display:flex;overflow:auto;gap:4px}aside button{white-space:nowrap;width:auto;margin:0}aside small{display:none}main{padding:18px 13px 45px}.panel{padding:14px}.flow{grid-template-columns:1fr}.flow>span{transform:rotate(90deg)}}@media print{header,aside,footer,button{display:none!important}.layout{display:block}main{padding:0;max-width:none}.panel{break-inside:avoid}}
-.layout{grid-template-columns:210px minmax(0,1fr) minmax(290px,36%);max-width:1800px}.layout main{padding:25px 22px 65px;align-self:start}.preview{position:sticky;top:75px;height:calc(100vh - 75px);overflow:auto;border-left:1px solid var(--line);background:var(--paper);padding:18px 20px;min-width:0}.preview header{position:sticky;top:-18px;padding:8px 0;background:var(--paper);z-index:1}.preview h2{font-size:18px}.preview h3{font-size:15px;margin:18px 0 6px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}.preview h4{font-size:14px;margin:13px 0 4px}.preview p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.preview .doc-title{font-size:21px;line-height:1.35;overflow-wrap:anywhere}.layout.no-preview{grid-template-columns:210px minmax(0,1fr)}.no-preview .preview{display:none}.draft-picker{max-width:220px}.draft-picker select{padding:5px 8px!important}.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f3;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:white;padding:10px 15px;border-radius:8px;display:none}.toast button{margin-left:10px;color:var(--ink)}@media(max-width:1050px){.layout{grid-template-columns:175px minmax(0,1fr) minmax(250px,34%)}.layout.no-preview{grid-template-columns:175px minmax(0,1fr)}.layout main{padding:18px 13px}.preview{padding:12px}}@media(max-width:740px){.layout,.layout.no-preview{display:block}.preview{position:static;height:auto;border-left:0;border-top:1px solid var(--line);padding:18px}.preview header{position:static}.draft-picker{max-width:100%}.layout.mobile-preview main,.layout.mobile-preview aside{display:none}.layout.mobile-preview .preview{display:block}.layout:not(.mobile-preview) .preview{display:none}}@media print{.layout main,.layout aside{display:none!important}.layout .preview{display:block!important;position:static;height:auto;overflow:visible;border:0}.preview header{display:none!important}}.drag-handle{cursor:grab;touch-action:none;font-size:24px;line-height:1;color:var(--accent);padding:4px 9px;border:1px dashed var(--line);border-radius:5px}.drag-handle:active{cursor:grabbing}.timeline-edit.drag-over{outline:2px dashed var(--accent);background:var(--soft)}button:disabled{opacity:.4;cursor:default}</style></head><body><header><strong>劇本工房</strong><span class="muted">v2.8</span><div class="draft-picker"><select id="drafts" aria-label="暫存劇本"></select></div><span id="save" role="status"></span><div class="actions"><button id="new">新劇本</button><button id="saveNow">儲存草稿</button><button id="deleteDraft" class="danger">刪除草稿</button><button id="togglePreview">預覽切換</button><button id="import">匯入 JSON</button><button id="backup">備份 JSON</button><button id="readScenario" class="primary">劇本閱讀頁</button><button id="exportReader">匯出 HTML 劇本</button><button class="primary" id="export">匯出劇本 Markdown</button></div><input type="file" id="file" accept=".json,application/json" hidden></header><div class="layout" id="layout"><aside id="nav"></aside><main id="main"></main><section class="preview" id="preview"><header><strong>劇本即時預覽</strong><button id="copyDraft" class="mini">複製全文</button></header><div id="previewBody"></div></section></div><div id="toast" class="toast" role="status"></div>
+.layout{grid-template-columns:210px minmax(0,1fr) minmax(290px,36%);max-width:1800px}.layout main{padding:25px 22px 65px;align-self:start}.preview{position:sticky;top:75px;height:calc(100vh - 75px);overflow:auto;border-left:1px solid var(--line);background:var(--paper);padding:18px 20px;min-width:0}.preview header{position:sticky;top:-18px;padding:8px 0;background:var(--paper);z-index:1}.preview h2{font-size:18px}.preview h3{font-size:15px;margin:18px 0 6px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}.preview h4{font-size:14px;margin:13px 0 4px}.preview p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.preview .doc-title{font-size:21px;line-height:1.35;overflow-wrap:anywhere}.layout.no-preview{grid-template-columns:210px minmax(0,1fr)}.no-preview .preview{display:none}.draft-picker{max-width:220px}.draft-picker select{padding:5px 8px!important}.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f3;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:white;padding:10px 15px;border-radius:8px;display:none}.toast button{margin-left:10px;color:var(--ink)}@media(max-width:1050px){.layout{grid-template-columns:175px minmax(0,1fr) minmax(250px,34%)}.layout.no-preview{grid-template-columns:175px minmax(0,1fr)}.layout main{padding:18px 13px}.preview{padding:12px}}@media(max-width:740px){.layout,.layout.no-preview{display:block}.preview{position:static;height:auto;border-left:0;border-top:1px solid var(--line);padding:18px}.preview header{position:static}.draft-picker{max-width:100%}.layout.mobile-preview main,.layout.mobile-preview aside{display:none}.layout.mobile-preview .preview{display:block}.layout:not(.mobile-preview) .preview{display:none}}@media print{.layout main,.layout aside{display:none!important}.layout .preview{display:block!important;position:static;height:auto;overflow:visible;border:0}.preview header{display:none!important}}.drag-handle{cursor:grab;touch-action:none;font-size:24px;line-height:1;color:var(--accent);padding:4px 9px;border:1px dashed var(--line);border-radius:5px}.drag-handle:active{cursor:grabbing}.timeline-edit.drag-over{outline:2px dashed var(--accent);background:var(--soft)}button:disabled{opacity:.4;cursor:default}</style></head><body><header><strong>劇本工房</strong><span class="muted">v2.9</span><div class="draft-picker"><select id="drafts" aria-label="暫存劇本"></select></div><span id="save" role="status"></span><div class="actions"><button id="new">新劇本</button><button id="saveNow">儲存草稿</button><button id="deleteDraft" class="danger">刪除草稿</button><button id="togglePreview">預覽切換</button><button id="import">匯入 JSON</button><button id="backup">備份 JSON</button><button id="readScenario" class="primary">劇本閱讀頁</button><button id="exportReader">匯出 HTML 劇本</button><button class="primary" id="export">匯出劇本 Markdown</button></div><input type="file" id="file" accept=".json,application/json" hidden></header><div class="layout" id="layout"><aside id="nav"></aside><main id="main"></main><section class="preview" id="preview"><header><strong>劇本即時預覽</strong><button id="copyDraft" class="mini">複製全文</button></header><div id="previewBody"></div></section></div><div id="toast" class="toast" role="status"></div>
 <script>
 'use strict';
 const KEY='zz-trpg-workbench-v1', LIB='zz-trpg-workbench-v2-drafts';
@@ -94,23 +94,42 @@ function templateUrl(n){
   }catch{return ''}
 }
 function monsterData(){
-  const root='https://7hd.github.io/5etools/data/bestiary/';
+  function dataRoot(url){
+    if(!url)return '';
+    const u=new URL(url);
+    if(u.origin==='https://5eclone.pingstudio.tw'&&/^\/(?:5etools\/)?bestiary\.html\/?$/i.test(u.pathname))return 'https://5eclone.pingstudio.tw/data/bestiary/';
+    if(u.origin==='https://7hd.github.io'&&u.pathname==='/5etools/bestiary.html')return 'https://7hd.github.io/5etools/data/bestiary/';
+    return '';
+  }
   const files=new Map();
   function file(path){
-    if(!files.has(path))files.set(path,fetch(root+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)})
+    if(!files.has(path))files.set(path,fetch(path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)})
       .then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{files.delete(path);throw Error('讀取失敗，請確認網路連線後重試。')}));
     return files.get(path);
   }
   async function load(url){
-    const u=new URL(url);
-    const hash=decodeURIComponent(u.hash.slice(1).split(',')[0]).toLowerCase();
-    const pos=hash.lastIndexOf('_'),name=hash.slice(0,pos),source=hash.slice(pos+1);
-    if(pos<1||!source)throw Error('請貼上含有怪物名稱和書籍代碼的完整連結。');
-    const path=source==='mm'?'bestiary-mm.json':Object.entries(await file('index.json')).find(([k])=>k.toLowerCase()===source)?.[1];
-    if(!/^bestiary-[a-z0-9_-]+\.json$/i.test(path))throw Error('圖鑑沒有這本來源書的資料。');
-    const m=(await file(path)).monster.find(x=>x.source.toLowerCase()===source&&[x.name,x.ENG_name].some(v=>v&&v.toLowerCase()===name));
-    if(!m||m._copy)throw Error('找不到完整的獨立數據，請確認來源與怪物名稱。');
-    return m;
+    const root=dataRoot(url);
+    if(!root)throw Error('請使用支援的怪物圖鑑網址。');
+    const hash=decodeURIComponent(new URL(url).hash.slice(1)).split(',')[0].trim().toLowerCase();
+    const pos=hash.lastIndexOf('_');
+    if(pos<1||pos===hash.length-1)throw Error('請貼上含有怪物名稱和書籍代碼的完整連結。');
+    async function find(name,source,depth=0){
+      if(depth>5)throw Error('怪物資料的來源引用過多。');
+      const path=source==='mm'?'bestiary-mm.json':Object.entries(await file(root+'index.json')).find(([k])=>k.toLowerCase()===source)?.[1];
+      if(!/^bestiary-[a-z0-9_-]+\.json$/i.test(path))throw Error('圖鑑沒有這本來源書的資料。');
+      const names=[name];
+      if(['翼貓','翼猫','飛貓','飞猫'].includes(name))names.push('tressym');
+      const m=(await file(root+path)).monster.find(x=>x.source.toLowerCase()===source&&[x.name,x.ENG_name].some(v=>v&&names.includes(v.toLowerCase())));
+      if(!m)throw Error('找不到怪物，請確認來源與名稱。');
+      if(!m._copy)return m;
+      const {_copy:copy,...overrides}=m;
+      if(Object.keys(copy).some(k=>!['name','source'].includes(k)))throw Error('此變體另有規則修改，暫不顯示以免誤用基礎數值。');
+      const base=await find(copy.name.toLowerCase(),copy.source.toLowerCase(),depth+1);
+      const merged={...base,...overrides};
+      for(const key in overrides)if(overrides[key]===null)delete merged[key];
+      return merged;
+    }
+    return find(hash.slice(0,pos),hash.slice(pos+1));
   }
   const words={T:'微型',S:'小型',M:'中型',L:'大型',H:'巨型',G:'超巨型',N:'中立',E:'邪惡',C:'混亂',U:'無陣營',A:'任意',elemental:'元素',aberration:'異怪',beast:'野獸',celestial:'天界',construct:'構裝',dragon:'龍',fey:'妖精',fiend:'邪魔',giant:'巨人',humanoid:'類人生物',monstrosity:'怪獸',ooze:'泥怪',plant:'植物',undead:'不死生物',walk:'步行',fly:'飛行',climb:'攀爬',swim:'游泳',burrow:'掘穴',acid:'強酸',bludgeoning:'鈍擊',cold:'冷凍',fire:'火焰',force:'力場',lightning:'閃電',necrotic:'黯蝕',piercing:'穿刺',poison:'毒素',psychic:'心靈',radiant:'光耀',slashing:'揮砍',thunder:'雷鳴',poisoned:'中毒',charmed:'魅惑',frightened:'恐懼',prone:'倒地',paralyzed:'麻痺',exhaustion:'力竭',blinded:'目盲',deafened:'耳聾',petrified:'石化',stunned:'震懾',grappled:'擒抱',restrained:'束縛',unconscious:'昏迷',incapacitated:'失能',perception:'察覺',stealth:'隱匿',athletics:'運動',acrobatics:'體操',deception:'欺瞞',insight:'洞悉',intimidation:'威嚇',persuasion:'說服',survival:'求生',arcana:'奧秘',history:'歷史',nature:'自然',religion:'宗教',investigation:'調查',str:'力量',dex:'敏捷',con:'體質',int:'智力',wis:'感知',cha:'魅力'};
   const tr=x=>Object.hasOwn(words,x)?words[x]:x;
@@ -186,13 +205,13 @@ function monsterData(){
     }
     container.scrollTop=0;
   }
-  return {load,render};
+  return {load,render,dataRoot};
 }
 const bestiary=monsterData();
 
 function templateEditorLink(n){
   const source=templateUrl(n);
-  if(source&&new URL(source).origin==='https://7hd.github.io'&&new URL(source).pathname==='/5etools/bestiary.html'){
+  if(bestiary.dataRoot(source)){
     const cached=n.statCache?.url===source&&n.statCache?.data;
     return '<button type="button" class="mini" data-save-stat>'+(cached?'更新數據':'儲存數據')+'</button> '+(cached?'已儲存 '+esc(cached.name)+' · 可離線查看':'閱讀頁會直接讀取數據。先儲存即可離線查看。');
   }
@@ -201,7 +220,7 @@ function templateEditorLink(n){
   if(url)return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">測試連結 ↗ · '+esc(new URL(url).hostname)+'</a>';
   if(n.templateUrl?.trim?.())return '請貼上完整的 https:// 網址';
   if(/冰魔蝠|Ice Mephit/i.test(n.name))return '<button type="button" class="mini" data-ice>填入冰魔蝠模板（MM）</button>';
-  return '在 5etools 選好怪物後，貼上包含 # 後方內容的完整網址。';
+  return '支援 5eclone.pingstudio.tw 與 7hd 的 5etools 怪物圖鑑。請貼上含 # 的完整網址。';
 }
 function npcRefs(){return d.npcs.length?d.npcs.map((n,i)=>`<details class="item"><summary>${esc(n.name||'未命名 NPC '+(i+1))} · ${esc(n.role)}</summary>${[['background','背景'],['goal','動機'],['info','資訊與秘密'],['personality','性格'],['acting','扮演'],['stats','數值']].filter(([k])=>n[k]).map(([k,l])=>`<p style="white-space:pre-wrap"><strong>${l}：</strong>${esc(n[k])}</p>`).join('')||'<p class="hint">尚未填寫詳細資料。</p>'}</details>`).join(''):'<p class="hint">尚無 NPC，新增人物後會自動出現在這裡。</p>'}
 function nav(){ $('nav').innerHTML=`<small>創作流程</small>`+phases.map((s,i)=>`<button data-page="${i}" class="${page===i?'active':''}">${i===8?'指南':String(i+1).padStart(2,'0')}　${s}</button>`).join('')+`<small id="navprogress"></small>`; updateProgress()}
@@ -386,14 +405,14 @@ const monsterButton=(n,i)=>{
   if(!url)return '';
   const name=esc(n.name||'NPC '+(i+1));
   const u=new URL(url);
-  if(u.origin==='https://7hd.github.io'&&u.pathname==='/5etools/bestiary.html')
-    return '<button class="monsterLink" data-index="'+i+'" data-template="'+esc(url)+'" data-monster="'+name+'">'+name+' · 模板</button>';
+  if(bestiary.dataRoot(url))
+    return '<button class="monsterLink" data-index="'+i+'" data-template="'+esc(url)+'" data-monster="'+name+'">'+name+' · 怪物卡</button>';
   return '<a class="btn monsterLink" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+name+' · '+esc(u.hostname)+' ↗</a>';
 };
 const savedMonsters=d.npcs.map((n,i)=>n.statCache?.data&&n.statCache.url===templateUrl(n)?
   '<input type="hidden" id="monster-'+i+'" value="'+esc(JSON.stringify(n.statCache.data))+'">':'').join('');
 const quickTemplates=d.npcs.map(monsterButton).join('');
-const templateBar=quickTemplates?'<details class="quickTemplates"><summary>戰鬥速查</summary>'+quickTemplates+'</details>':'';
+const templateBar=quickTemplates?'<details class="quickTemplates" open><summary>戰鬥速查</summary>'+quickTemplates+'</details>':'';
 const sceneTemplates=s=>{
   const links=selectedRefs(s).filter(x=>x.id.startsWith('n:')).map(x=>monsterButton(x.row,d.npcs.indexOf(x.row))).join('');
   return links?'<div class="monsterRow">'+links+'</div>':'';
