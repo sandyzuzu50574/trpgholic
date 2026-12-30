@@ -129,15 +129,33 @@ function Collection({ source, player = false }: { source: Record<string, { intro
   </Tabs>;
 }
 
+// A native fragment jump also fires popstate, which the static site's router
+// handles as a page navigation. Keep the shareable hash and scroll only once.
+function goToSection(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.currentTarget;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  const menu = link.closest("details");
+  if (menu) menu.open = false;
+  window.history.replaceState(window.history.state, "", link.hash);
+  target.focus({ preventScroll: true });
+  const top = target.getBoundingClientRect().top + window.scrollY;
+  const offset = link.closest("header")?.offsetHeight ?? 0;
+  window.scrollTo({ top: Math.max(0, top - offset), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
 export default function Home() {
   return <main>
     <div className="zuzu-pop-in" aria-hidden="true">
       <img src="zuzu-cheers-cutout.png" alt="" />
     </div>
-    <header className="site-header"><a className="brand" href="#top">ZUZU <span>／</span> TRPG-holic</a><nav aria-label="主要導覽"><a href="#style">我喜歡！</a><a href="#experience">我做過！</a><a href="#systems">帶過的團</a><a href="#played">跑過的團</a></nav><details className="mobile-nav"><summary aria-label="開啟導覽選單"><span></span><span></span></summary><div>{[["#style","我喜歡！"],["#experience","我做過！"],["#systems","帶過的團"],["#played","跑過的團"]].map(([href,label]) => <a href={href} key={href} onClick={event => { const menu = event.currentTarget.closest("details"); if (menu) menu.open = false; }}>{label}</a>)}</div></details></header>
-    <section className="hero compact-hero" id="top"><h1>ZUZU<span>｜</span>TRPG-holic</h1><div className="stats" aria-label="TRPG經歷統計"><div><strong>2017</strong><span>年至今</span></div><div><strong>31</strong><span>套系統支援</span></div><div><strong>{hostedCount.total}</strong><span>團主持</span></div><div><strong>173</strong><span>團玩家</span></div></div></section>
-    <section className="section split" id="style"><div><p className="section-index">01</p><h2>我喜歡！</h2></div><ol className="style-list"><li><span>01</span>理解角色，成為角色的粉絲</li><li><span>02</span>重視共同創作與交流互動</li><li><span>03</span>喜愛即興回應與關係敘事</li><li><span>04</span>玩出系統與劇本的風味</li><li><span>05</span>再加一點我們都喜歡的東西</li></ol></section>
-    <details className="experience-fold" id="experience"><summary><span className="fold-title"><small>02</small> 我做過！</span><span className="fold-action">展開查看 ＋</span></summary><div className="experience-grid">
+    <header className="site-header"><a className="brand" href="#top" onClick={goToSection}>ZUZU <span>／</span> TRPG-holic</a><nav aria-label="主要導覽"><a href="#style" onClick={goToSection}>我喜歡！</a><a href="#experience" onClick={goToSection}>我做過！</a><a href="#systems" onClick={goToSection}>帶過的團</a><a href="#played" onClick={goToSection}>跑過的團</a></nav><details className="mobile-nav"><summary aria-label="開啟導覽選單"><span></span><span></span></summary><div>{[["#style","我喜歡！"],["#experience","我做過！"],["#systems","帶過的團"],["#played","跑過的團"]].map(([href,label]) => <a href={href} key={href} onClick={goToSection}>{label}</a>)}</div></details></header>
+    <section className="hero compact-hero" id="top" tabIndex={-1}><h1>ZUZU<span>｜</span>TRPG-holic</h1><div className="stats" aria-label="TRPG經歷統計"><div><strong>2017</strong><span>年至今</span></div><div><strong>31</strong><span>套系統支援</span></div><div><strong>{hostedCount.total}</strong><span>團主持</span></div><div><strong>173</strong><span>團玩家</span></div></div></section>
+    <section className="section split" id="style" tabIndex={-1}><div><p className="section-index">01</p><h2>我喜歡！</h2></div><ol className="style-list"><li><span>01</span>理解角色，成為角色的粉絲</li><li><span>02</span>重視共同創作與交流互動</li><li><span>03</span>喜愛即興回應與關係敘事</li><li><span>04</span>玩出系統與劇本的風味</li><li><span>05</span>再加一點我們都喜歡的東西</li></ol></section>
+    <details className="experience-fold" id="experience" tabIndex={-1}><summary><span className="fold-title"><small>02</small> 我做過！</span><span className="fold-action">展開查看 ＋</span></summary><div className="experience-grid">
       <article><h3>長期戰役主持</h3><p>D&D 5e《斯特拉德的詛咒》、《命運之輪》<br />CoC 7e《寂靜之音》</p></article>
       <article>
         <h3>系統與劇本創作</h3>
@@ -158,8 +176,8 @@ export default function Home() {
       </article>
       <article><h3>大型企劃</h3><p>愚人節系統車輪戰<br />10人《斯特拉德的詛咒》LARP<br />五桌連動《斯特拉德必須死》</p></article><article><h3>推廣與活動</h3><p>於各地推廣會及大型活動擔任 GM</p></article><article><h3>講座分享</h3><p>《VL01：活用PbtA的方法來玩各種團！》<br />《南推：如何成為一個好玩家》<br />《骰子物語：介紹夕燒小燒》</p></article>
     </div></details>
-    <section className="section systems-section" id="systems"><p className="section-index">03</p><h2>帶過的團</h2><Collection source={categories} /></section>
-    <section className="section systems-section" id="played"><p className="section-index">04</p><h2>跑過的團</h2><Collection source={playerCategories} player /></section>
+    <section className="section systems-section" id="systems" tabIndex={-1}><p className="section-index">03</p><h2>帶過的團</h2><Collection source={categories} /></section>
+    <section className="section systems-section" id="played" tabIndex={-1}><p className="section-index">04</p><h2>跑過的團</h2><Collection source={playerCategories} player /></section>
     <footer><span>ZUZU｜TRPG-holic</span><span>最後更新 <time dateTime={__SITE_UPDATE_DATE__}>{__SITE_UPDATE_DATE__.replaceAll("-", "/")}</time></span></footer>
   </main>;
 }
