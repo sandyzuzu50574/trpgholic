@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import hostedCount from "./hosted-count.json";
@@ -141,13 +142,28 @@ function goToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   const menu = link.closest("details");
   if (menu) menu.open = false;
   window.history.replaceState(window.history.state, "", link.hash);
-  target.focus({ preventScroll: true });
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  (target.querySelector<HTMLElement>(":scope > summary") ?? target).focus({ preventScroll: true });
   const top = target.getBoundingClientRect().top + window.scrollY;
   const offset = link.closest("header")?.offsetHeight ?? 0;
   window.scrollTo({ top: Math.max(0, top - offset), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 }
 
+function openLinkedCollection() {
+  const hash = window.location.hash;
+  const id = hash.startsWith("#record=") ? "played" : hash.slice(1);
+  if (id !== "systems" && id !== "played" && id !== "experience") return;
+  const fold = document.getElementById(id);
+  if (fold instanceof HTMLDetailsElement) fold.open = true;
+}
+
 export default function Home() {
+  useEffect(() => {
+    openLinkedCollection();
+    window.addEventListener("hashchange", openLinkedCollection);
+    return () => window.removeEventListener("hashchange", openLinkedCollection);
+  }, []);
+
   return <main>
     <div className="zuzu-pop-in" aria-hidden="true">
       <img src="zuzu-cheers-cutout.png" alt="" />
@@ -176,8 +192,20 @@ export default function Home() {
       </article>
       <article><h3>大型企劃</h3><p>愚人節系統車輪戰<br />10人《斯特拉德的詛咒》LARP<br />五桌連動《斯特拉德必須死》</p></article><article><h3>推廣與活動</h3><p>於各地推廣會及大型活動擔任 GM</p></article><article><h3>講座分享</h3><p>《VL01：活用PbtA的方法來玩各種團！》<br />《南推：如何成為一個好玩家》<br />《骰子物語：介紹夕燒小燒》</p></article>
     </div></details>
-    <section className="section systems-section" id="systems" tabIndex={-1}><p className="section-index">03</p><h2>帶過的團</h2><Collection source={categories} /></section>
-    <section className="section systems-section" id="played" tabIndex={-1}><p className="section-index">04</p><h2>跑過的團</h2><Collection source={playerCategories} player /></section>
+    <details className="experience-fold systems-section" id="systems" tabIndex={-1} style={{ borderTop: 0, scrollMarginTop: 72 }}>
+      <summary>
+        <span className="fold-title"><small>03</small> 帶過的團</span>
+        <span className="fold-action">展開查看 ＋</span>
+      </summary>
+      <div style={{ paddingBottom: 28 }}><Collection source={categories} /></div>
+    </details>
+    <details className="experience-fold systems-section" id="played" tabIndex={-1} style={{ borderTop: 0, scrollMarginTop: 72 }}>
+      <summary>
+        <span className="fold-title"><small>04</small> 跑過的團</span>
+        <span className="fold-action">展開查看 ＋</span>
+      </summary>
+      <div style={{ paddingBottom: 28 }}><Collection source={playerCategories} player /></div>
+    </details>
     <footer><span>ZUZU｜TRPG-holic</span><span>最後更新 <time dateTime={__SITE_UPDATE_DATE__}>{__SITE_UPDATE_DATE__.replaceAll("-", "/")}</time></span></footer>
   </main>;
 }
