@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { access, copyFile, cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -83,13 +84,33 @@ const directory = path.join(outputDir,"characters");
 await mkdir(directory,{recursive:true});
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
-  await writeFile(path.join(directory,id+".html"),page);
+  await writeFile(path.join(directory,id+".html"),page.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"})}</script></body>`));
 }
 for (const [file,data] of Object.entries(folios.avatars||{})){
   if (!/^[a-zA-Z0-9_-]+[.]webp$/.test(file)) throw Error("Invalid portrait name");
   await writeFile(path.join(directory,file),Buffer.from(data,"base64"));
 }
-await writeFile(path.join(outputDir,"character-links.js"),folios.links);
-const home = html.replace("</head>",folios.integration+"</head>");
-await writeFile(path.join(outputDir,"index.html"),home);
-await writeFile(path.join(outputDir,"404.html"),home);
+const galleryJS = await readFolioFile(path.join(projectRoot,'scripts/gallery.js'),'utf8');
+const galleryCSS = await readFolioFile(path.join(projectRoot,'scripts/gallery.css'),'utf8');
+const heroes = Object.entries(folios.pages).map(([id,page])=>{
+  const header=page.match(/<div class="hero"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/)?.[1];
+  if(!header?.includes('<h1>'))throw Error('Missing profile header: '+id);
+  const img = header.match(/<img src="\.\/([a-zA-Z0-9_-]+\.webp)"/)?.[1];
+  const portrait = img && Object.hasOwn(folios.avatars||{},img) ? './characters/'+img : '';
+  return [id,header.replace(/<img [^>]*>/g,'').split('<blockquote>')[0],portrait];
+});
+const bundle = folios.links
+  // Client hydration may replace the original #played node.
+  .replace("const played = document.querySelector('#played');", "const getPlayed = () => document.querySelector('#played');")
+  .replaceAll("played.", "getPlayed()?.")
+  .replace("的人物誌'", "的角色介紹'").replace('img.src = r.image;', 'img.onerror = () => img.remove(); img.src = r.image;')
+  + '\n' + galleryJS + '\nstartGallery('+JSON.stringify(heroes)+');\n';
+const fileName = 'character-links.'+createHash('sha256').update(bundle).digest('hex').slice(0,16)+'.js';
+await writeFile(path.join(outputDir,fileName),bundle);
+// Old HTML in a browser cache may still request the original asset.
+await writeFile(path.join(outputDir,'character-links.js'),bundle);
+const integration = folios.integration.replace('./character-links.js','./'+fileName);
+if (!integration.includes(fileName)) throw Error('Missing character module');
+const home = html.replace('</head>',()=>'<style>'+galleryCSS+'</style>'+integration+'</head>');
+await writeFile(path.join(outputDir,'index.html'),home);
+await writeFile(path.join(outputDir,'404.html'),home);
