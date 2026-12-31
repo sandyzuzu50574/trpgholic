@@ -1,3 +1,4 @@
+import {campaigns} from './campaigns.mjs';
 import {collection} from './reading.mjs';
 import { createHash } from "node:crypto";
 import { access, copyFile, cp, mkdir, rm, writeFile } from "node:fs/promises";
@@ -131,6 +132,7 @@ ul:has(.peers) { columns:1 }
 const recordLine = folios.links.match(/^const records = (.*);$/m);
 if (!recordLine) throw Error('Missing public character records');
 const roster = JSON.parse(recordLine[1]);
+const logs = await campaigns(JSON.parse(await readFolioFile(path.join(projectRoot,'campaigns.json'),'utf8')),roster,outputDir,folios.avatars||{});
 const casts = new Map(), byKey = new Map();
 for (const row of roster) {
   if (!Object.hasOwn(folios.pages,row.id)) continue;
@@ -158,7 +160,7 @@ function withPeers(page,id) {
 }
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
-  const profile = withPeers(page,id)
+  const profile = logs.profile(withPeers(page,id))
     .replace('</head>', profileStyle + '</head>')
     .replace('<a href="../#top">ZUZU ／ TRPG-holic</a>', profileBrand);
   await writeFile(path.join(directory,id+".html"),collection(profile,id,directory).replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"});document.querySelectorAll(".peers a").forEach(a=>a.search="?from=gallery")}</script></body>`));
@@ -177,7 +179,7 @@ const heroes = Object.entries(folios.pages).map(([id,page])=>{
   return [id,header.replace(/<img [^>]*>/g,'').split('<blockquote>')[0],portrait];
 });
 const uniqueRecords = [...new Map(roster.map(r=>[r.key,r])).values()];
-const bundle = folios.links.replace(recordLine[0],()=> 'const records = '+JSON.stringify(uniqueRecords)+';')
+const bundle = logs.client + '\n' + folios.links.replace(recordLine[0],()=> 'const records = '+JSON.stringify(uniqueRecords)+';')
   // Client hydration may replace the original #played node.
   .replace("const played = document.querySelector('#played');", "const getPlayed = () => document.querySelector('#played');")
   .replaceAll("played.", "getPlayed()?.")
