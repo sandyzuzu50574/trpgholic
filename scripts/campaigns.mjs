@@ -1,4 +1,4 @@
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,writeFile,copyFile} from 'node:fs/promises'
 import path from 'node:path'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const num=i=>String(i+1).padStart(2,'0')
@@ -12,7 +12,8 @@ nav{max-width:1040px;padding:18px 5%;margin:auto;font-size:13px}nav a{color:#566
 main{max-width:670px;width:89%;margin:60px auto}h1,h2,h3{line-height:1.4}h1{font-size:clamp(30px,5vw,47px);margin:12px 0 18px;letter-spacing:.02em}
 small{font-size:13px;font-weight:600;letter-spacing:.075em}.bar{justify-content:start;flex-wrap:wrap;font-size:14px}
 .bar a{display:flex;gap:7px;align-items:center;color:#32473f;font-weight:600}
-img{width:40px;height:40px;background:#edf4f0;border-radius:50%;object-fit:contain}
+figure{margin:22px 0 30px}figure a{display:block;margin:0;cursor:zoom-in}figure img{display:block;max-width:100%;height:auto;margin:auto}
+.bar img{width:40px;height:40px;background:#edf4f0;border-radius:50%;object-fit:contain}
 aside{font-size:14px;color:#665632;margin:24px 0 18px}
 details{border-block:1px solid #dce4e0;padding:14px 0}summary{cursor:pointer;font-weight:600}details a{display:block;padding:6px 0;font-size:15px}
 section{margin:54px 0;border-bottom:1px solid #dce4e0;padding-bottom:32px}
@@ -37,7 +38,19 @@ export async function campaigns(items,roster,out,avatars){
    return '<a href="../characters/'+r.id+'.html?from='+encodeURIComponent(r.key)+'">'+img+esc(r.name)+' ↗</a>'
   }).join('')
   const toc=c.chapters.map((ch,i)=>'<a href="#ch'+num(i)+'">'+num(i)+'　'+esc(ch.title)+'</a>').join('')
-  const body=c.chapters.map((ch,i)=>'<section id="ch'+num(i)+'"><small>第 '+num(i)+' 章</small><h2>'+esc(ch.title)+'</h2>'+ch.sections.map(s=>'<h3>'+esc(s.title)+'</h3>'+s.lines.map(l=>'<p'+(/^[^：]{1,15}：「|^「/.test(l)?' class="line"':'')+'>'+esc(l)+'</p>').join('')).join('')+'<a href="#contents">回目錄 ↑</a></section>').join('')
+  const assets=new URL('../campaign-images/'+c.slug+'/',import.meta.url)
+  const images=new Map()
+  for(const ch of c.chapters)for(const s of ch.sections)for(const img of s.images||[]){
+   if(!/^[0-9]+\.webp$/.test(img.file))throw Error('Invalid campaign image')
+   await mkdir(path.join(out,'records',c.slug),{recursive:true})
+   await copyFile(new URL(img.file,assets),path.join(out,'records',c.slug,img.file))
+   const url='./'+c.slug+'/'+img.file
+   if(!images.has(s))images.set(s,new Map())
+   const slots=images.get(s)
+   slots.set(img.after,(slots.get(img.after)||'')+'<figure><a href="'+url+'" target="_blank" rel="noopener" title="開啟大圖"><img loading="lazy" decoding="async" width="'+Number(img.width)+'" height="'+Number(img.height)+'" src="'+url+'" alt="'+esc(img.alt)+'"></a></figure>')
+  }
+  const picture=(s,i)=>images.get(s)?.get(i)||''
+  const body=c.chapters.map((ch,i)=>'<section id="ch'+num(i)+'"><small>第 '+num(i)+' 章</small><h2>'+esc(ch.title)+'</h2>'+ch.sections.map(s=>'<h3>'+esc(s.title)+'</h3>'+picture(s,-1)+s.lines.map((l,i)=>'<p'+(/^[^：]{1,15}：「|^「/.test(l)?' class="line"':'')+'>' +esc(l)+'</p>'+picture(s,i)).join('')).join('')+'<a href="#contents">回目錄 ↑</a></section>').join('')
   await writeFile(path.join(out,url),`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.heading)}｜戰役紀錄・ZUZU TRPG-holic</title><style>${css}</style><header><nav><a href="../#top"><b>ZUZU <em>／</em> TRPG-holic</b></a><a href="#contents">目錄</a><a href="${back}">返回跑過的團</a></nav><div id="progress"></div></header><main><small>戰役紀錄　${String(index+1).padStart(3,'0')}　／　${esc(c.game)}</small><h1>${esc(c.heading)}</h1><div class="bar">${characters}</div><aside>含完整劇情與結局，請留意劇透。</aside><details id="contents"><summary>章節目錄　·　${c.chapters.length} 章</summary>${toc}</details>${body}<footer><a href="${back}">← 返回跑過的團</a><a href="#">回頂端 ↑</a></footer></main><script>
 const toc=document.querySelector('details')
 function show(){if(location.hash==='#contents')toc.open=true}
