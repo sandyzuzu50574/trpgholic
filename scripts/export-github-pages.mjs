@@ -1,3 +1,4 @@
+import {collection} from './reading.mjs';
 import { createHash } from "node:crypto";
 import { access, copyFile, cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -160,7 +161,7 @@ for (const [id,page] of Object.entries(folios.pages)) {
   const profile = withPeers(page,id)
     .replace('</head>', profileStyle + '</head>')
     .replace('<a href="../#top">ZUZU ／ TRPG-holic</a>', profileBrand);
-  await writeFile(path.join(directory,id+".html"),profile.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"});document.querySelectorAll(".peers a").forEach(a=>a.search="?from=gallery")}</script></body>`));
+  await writeFile(path.join(directory,id+".html"),collection(profile,id,directory).replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"});document.querySelectorAll(".peers a").forEach(a=>a.search="?from=gallery")}</script></body>`));
 }
 for (const [file,data] of Object.entries(folios.avatars||{})){
   if (!/^[a-zA-Z0-9_-]+[.]webp$/.test(file)) throw Error("Invalid portrait name");
