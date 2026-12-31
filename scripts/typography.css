@@ -15,7 +15,7 @@ body { font-family:var(--site-sans); }
 [data-slot="sheet-title"] { font:var(--site-heading); letter-spacing:-.025em; }
 .category-tabs button, #characters .cast-bar button { font-weight:400; }
 .category-tabs button[data-state="active"], #characters .cast-bar button[aria-pressed="true"] { font-weight:650; }
-.system-count, .cast-count, .cast-info small, .tag, .system-en {
+.system-count, .cast-info small, .tag, .system-en {
   font-size:var(--site-caption);
   font-weight:500;
   letter-spacing:.04em;

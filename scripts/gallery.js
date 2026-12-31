@@ -50,12 +50,8 @@ function mountGallery(heroes) {
       img.src=c.image; art.replaceChildren(img);
     }
     const info=el('div','','cast-info');
-    const pal=el('span','','cast-colors');
-    for(const color of c.colors) {
-      const dot=el('i','');dot.style.backgroundColor=color;pal.append(dot);
-    }
-    info.append(el('small',c.label),el('h3',c.name),pal,el('p',c.intro),
-      el('span','登場 '+c.titles.length+' 個劇本','cast-count'));
+    info.append(el('small',c.label),el('h3',c.name));
+    if(c.intro) info.append(el('p',c.intro));
     a.append(art,info,el('span','↗','cast-arrow'));
     return a;
   }
