@@ -77,7 +77,7 @@ console.log(`GitHub Pages output created at ${outputDir}`);
 
 import { readFile as readFolioFile } from 'node:fs/promises';
 
-// ZUZU folios v1
+// ZUZU folios v2
 const folios = JSON.parse(await readFolioFile(path.join(projectRoot, "character-pages.json"), "utf8"));
 const directory = path.join(outputDir,"characters");
 await mkdir(directory,{recursive:true});
@@ -85,7 +85,10 @@ for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
   await writeFile(path.join(directory,id+".html"),page);
 }
-if (folios.portrait) await writeFile(path.join(directory,"hessel.webp"),Buffer.from(folios.portrait,"base64"));
+for (const [file,data] of Object.entries(folios.avatars||{})){
+  if (!/^[a-zA-Z0-9_-]+[.]webp$/.test(file)) throw Error("Invalid portrait name");
+  await writeFile(path.join(directory,file),Buffer.from(data,"base64"));
+}
 await writeFile(path.join(outputDir,"character-links.js"),folios.links);
 const home = html.replace("</head>",folios.integration+"</head>");
 await writeFile(path.join(outputDir,"index.html"),home);
