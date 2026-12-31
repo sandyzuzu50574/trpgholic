@@ -82,9 +82,25 @@ import { readFile as readFolioFile } from 'node:fs/promises';
 const folios = JSON.parse(await readFolioFile(path.join(projectRoot, "character-pages.json"), "utf8"));
 const directory = path.join(outputDir,"characters");
 await mkdir(directory,{recursive:true});
+// Match the home .brand on every export, including new Sheets profiles.
+const profileBrand = '<a class="brand" href="../#top">ZUZU <span>／</span> TRPG-holic</a>';
+const brandStyle = `<style>
+header .brand {
+  display:block;
+  font:700 13px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  letter-spacing:-.02em;
+  color:#15211d;
+  text-decoration:none;
+  white-space:nowrap;
+}
+header .brand span { color:#0d8b67; }
+</style>`;
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
-  await writeFile(path.join(directory,id+".html"),page.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"})}</script></body>`));
+  const profile = page
+    .replace('</head>', brandStyle + '</head>')
+    .replace('<a href="../#top">ZUZU ／ TRPG-holic</a>', profileBrand);
+  await writeFile(path.join(directory,id+".html"),profile.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"})}</script></body>`));
 }
 for (const [file,data] of Object.entries(folios.avatars||{})){
   if (!/^[a-zA-Z0-9_-]+[.]webp$/.test(file)) throw Error("Invalid portrait name");
