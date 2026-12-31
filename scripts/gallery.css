@@ -26,3 +26,14 @@
 #characters .cast-more:not([hidden]){display:block;margin:24px auto 0;color:var(--accent)}
 @media(max-width:930px){.cast-grid{grid-template-columns:1fr}.cast-card{grid-template-columns:min(34%,185px) 1fr}}
 @media(max-width:590px){.cast-top{display:block}.cast-top label{width:100%;margin-bottom:12px}#characters h2{margin-bottom:16px}.cast-info{padding:18px 14px}.cast-arrow{right:12px;top:12px}.cast-card{min-height:188px}.cast-info p{font-size:13px;margin:12px 0}.cast-bar [role=group]{gap:18px}.cast-grid{gap:14px}.cast-bar{margin-bottom:18px}}
+
+/* Let the cast wrap as a group beneath long titles. */
+[role=dialog] .character-links { min-width:0;max-width:100%;gap:5px 8px;justify-content:flex-end }
+[role=dialog] .character-links a { max-width:100%;overflow-wrap:anywhere;line-height:1.4;min-height:44px }
+[role=dialog] .character-links img { flex:none }
+[role=dialog] .character-links a:focus-visible { outline:2px solid var(--accent) }
+@media(max-width:600px) {
+  [role=dialog] .game-record-static:has(.character-links) { display:block }
+  [role=dialog] .game-record-static:has(.character-links) .game-row { padding-bottom:4px }
+  [role=dialog] .character-links { margin:0 0 10px 24px;justify-content:flex-start }
+}

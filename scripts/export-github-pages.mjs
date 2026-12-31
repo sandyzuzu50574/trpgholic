@@ -119,13 +119,48 @@ header a.back {
 @media (max-width:760px) {
   header a.back { font-size:13px; color:#15211d; }
 }
+.peers { display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px }
+.peers small { font-size:12px }
+.peers a { font-size:13px;font-weight:600;gap:6px;padding:4px 9px;background:#f5f2f6;border-radius:22px }
+.peers img { width:32px;height:32px;object-fit:cover;object-position:50% 25%;border-radius:50%;margin:0;mix-blend-mode:normal }
+ul:has(.peers) { columns:1 }
 </style>`;
+
+/* Build links only from the published sheet snapshot, never from draft rows. */
+const recordLine = folios.links.match(/^const records = (.*);$/m);
+if (!recordLine) throw Error('Missing public character records');
+const roster = JSON.parse(recordLine[1]);
+const casts = new Map(), byKey = new Map();
+for (const row of roster) {
+  if (!Object.hasOwn(folios.pages,row.id)) continue;
+  const group = JSON.stringify([row.system,row.title]);
+  if (!casts.has(group)) casts.set(group,new Map());
+  const cast = casts.get(group);
+  cast.set(row.id,row);
+  byKey.set(encodeURIComponent(row.key),cast);
+}
+const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function withPeers(page,id) {
+  return page.replace(/<li><a href="\.\.\/#record=([^"]+)">[\s\S]*?<\/li>/g,(item,key)=>{
+    const cast=byKey.get(key);
+    if (!cast || cast.size<2 || !cast.has(id)) return item;
+    const links=[];
+    for (const peer of cast.values()) {
+      if (peer.id===id) continue;
+      const file=peer.image?.match(/^\.\/characters\/([\w-]+\.webp)$/)?.[1];
+      const portrait=file && Object.hasOwn(folios.avatars||{},file)
+        ? '<img alt="" src="./'+file+'">' : '';
+      links.push('<a href="./'+peer.id+'.html?from='+encodeURIComponent(peer.key)+'">'+portrait+escapeText(peer.name)+' ↗</a>');
+    }
+    return item.slice(0,-5)+'<div class="peers"><small>同劇本角色</small>'+links.join('')+'</div></li>';
+  });
+}
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
-  const profile = page
+  const profile = withPeers(page,id)
     .replace('</head>', profileStyle + '</head>')
     .replace('<a href="../#top">ZUZU ／ TRPG-holic</a>', profileBrand);
-  await writeFile(path.join(directory,id+".html"),profile.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"})}</script></body>`));
+  await writeFile(path.join(directory,id+".html"),profile.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"});document.querySelectorAll(".peers a").forEach(a=>a.search="?from=gallery")}</script></body>`));
 }
 for (const [file,data] of Object.entries(folios.avatars||{})){
   if (!/^[a-zA-Z0-9_-]+[.]webp$/.test(file)) throw Error("Invalid portrait name");
@@ -140,7 +175,8 @@ const heroes = Object.entries(folios.pages).map(([id,page])=>{
   const portrait = img && Object.hasOwn(folios.avatars||{},img) ? './characters/'+img : '';
   return [id,header.replace(/<img [^>]*>/g,'').split('<blockquote>')[0],portrait];
 });
-const bundle = folios.links
+const uniqueRecords = [...new Map(roster.map(r=>[r.key,r])).values()];
+const bundle = folios.links.replace(recordLine[0],()=> 'const records = '+JSON.stringify(uniqueRecords)+';')
   // Client hydration may replace the original #played node.
   .replace("const played = document.querySelector('#played');", "const getPlayed = () => document.querySelector('#played');")
   .replaceAll("played.", "getPlayed()?.")
