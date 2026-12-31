@@ -84,10 +84,23 @@ const directory = path.join(outputDir,"characters");
 await mkdir(directory,{recursive:true});
 // Match the home .brand on every export, including new Sheets profiles.
 const profileBrand = '<a class="brand" href="../#top">ZUZU <span>／</span> TRPG-holic</a>';
-const brandStyle = `<style>
+const typeCSS = await readFolioFile(path.join(projectRoot,'scripts/typography.css'),'utf8');
+const profileStyle = `<style>
+${typeCSS}
+body { font:var(--site-copy); }
+h1 {
+  font:600 clamp(28px,4vw,52px)/1.3 var(--site-sans);
+  letter-spacing:-.035em;
+}
+h2 { font:var(--site-heading); letter-spacing:-.025em; }
+h2 small, .song small { font:400 var(--site-caption)/1.5 var(--site-sans); letter-spacing:.04em; }
+dt, summary { font-weight:650; }
+footer a.back { font:400 var(--site-caption)/1.5 var(--site-sans); }
+@media(max-width:760px) { footer a.back { font-size:13px; } }
+
 header .brand {
   display:block;
-  font:700 13px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font:700 13px/1.5 var(--site-sans);
   letter-spacing:-.02em;
   color:#15211d;
   text-decoration:none;
@@ -96,7 +109,7 @@ header .brand {
 header .brand span { color:#0d8b67; }
 /* Both return destinations use the home navigation typography. */
 header a.back {
-  font:400 12px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font:400 12px/1.5 var(--site-sans);
   color:#64706b;
   text-decoration:none;
 }
@@ -110,7 +123,7 @@ header a.back {
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
   const profile = page
-    .replace('</head>', brandStyle + '</head>')
+    .replace('</head>', profileStyle + '</head>')
     .replace('<a href="../#top">ZUZU ／ TRPG-holic</a>', profileBrand);
   await writeFile(path.join(directory,id+".html"),profile.replace('</body>', `<script>if(new URLSearchParams(location.search).get("from")==="gallery"){document.querySelectorAll(".back").forEach(a=>{a.href="../#characters";a.textContent="返回角色們"})}</script></body>`));
 }
@@ -139,6 +152,6 @@ await writeFile(path.join(outputDir,fileName),bundle);
 await writeFile(path.join(outputDir,'character-links.js'),bundle);
 const integration = folios.integration.replace('./character-links.js','./'+fileName);
 if (!integration.includes(fileName)) throw Error('Missing character module');
-const home = html.replace('</head>',()=>'<style>'+galleryCSS+'</style>'+integration+'</head>');
+const home = html.replace('</head>',()=>'<style>'+galleryCSS+'\n'+typeCSS+'</style>'+integration+'</head>');
 await writeFile(path.join(outputDir,'index.html'),home);
 await writeFile(path.join(outputDir,'404.html'),home);

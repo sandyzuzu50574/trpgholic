@@ -1,0 +1,29 @@
+/* Shared by the portfolio and every published profile. */
+:root {
+  --site-sans: Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --site-copy: 400 15px/1.85 var(--site-sans);
+  --site-card: 650 19px/1.4 var(--site-sans);
+  --site-heading: 600 24px/1.4 var(--site-sans);
+  --site-caption: 12px;
+}
+body { font-family:var(--site-sans); }
+.system-name, .cast-info h3, .song strong {
+  font:var(--site-card);
+  letter-spacing:-.02em;
+}
+.experience-grid p, [data-slot="sheet-description"] { font:var(--site-copy); }
+[data-slot="sheet-title"] { font:var(--site-heading); letter-spacing:-.025em; }
+.category-tabs button, #characters .cast-bar button { font-weight:400; }
+.category-tabs button[data-state="active"], #characters .cast-bar button[aria-pressed="true"] { font-weight:650; }
+.system-count, .cast-count, .cast-info small, .tag, .system-en {
+  font-size:var(--site-caption);
+  font-weight:500;
+  letter-spacing:.04em;
+}
+.system-note, .cast-info p, .game-detail-copy > p:not(.game-detail-label) {
+  font:400 14px/1.7 var(--site-sans);
+}
+@media(max-width:590px) {
+  :root { --site-card:650 18px/1.4 var(--site-sans); }
+  .system-note, .cast-info p, .game-detail-copy > p:not(.game-detail-label) { font-size:13px; }
+}
