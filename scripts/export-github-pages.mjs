@@ -94,6 +94,18 @@ header .brand {
   white-space:nowrap;
 }
 header .brand span { color:#0d8b67; }
+/* Both return destinations use the home navigation typography. */
+header a.back {
+  font:400 12px/1.5 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color:#64706b;
+  text-decoration:none;
+}
+@media (min-width:761px) {
+  header a.back:hover { color:#0d8b67; }
+}
+@media (max-width:760px) {
+  header a.back { font-size:13px; color:#15211d; }
+}
 </style>`;
 for (const [id,page] of Object.entries(folios.pages)) {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw Error("Invalid profile ID");
